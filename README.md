@@ -1,76 +1,58 @@
-<<<<<<< HEAD
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# eGaza Backend
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+The eGaza Backend is a REST API for a civic-services platform. It connects citizens with government institutes and employees so they can access public announcements, request services, submit and track complaints, communicate, and manage bills.
 
-## About Laravel
+The API also supports account registration and verification, sign-in and password recovery, citizen profiles, institute/employee workflows, notifications, and role-based access. Most API routes are in `routes/api.php`; protected routes use Laravel Sanctum authentication.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Technology stack
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **PHP 8.1+ and Laravel 10** — backend application and REST API.
+- **Laravel Sanctum** — API authentication and personal access tokens.
+- **PostgreSQL** — configured as Laravel's default database; the existing deployment notes identify Supabase as the provider. Database schema changes are in `database/migrations`.
+- **Composer** — PHP dependency management. Other integrations include Guzzle and the Twilio SDK.
+- **Vite, JavaScript, and CSS** — asset tooling included with the Laravel app; this repository is primarily a backend, not a separate frontend application.
+- **Docker** — container setup in `Dockerfile`, with PHP-FPM, PostgreSQL/MySQL extensions, Composer, and Laravel's development server.
+- **PHPUnit** — test framework (`php artisan test`). An Insomnia request collection is provided as `eGaza-insomnia.json`.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Getting started
 
-## Learning Laravel
+Requirements: PHP 8.1+, Composer, Node.js/npm (only if building assets), and a PostgreSQL database.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+1. Clone the repository and enter its directory.
+2. Install PHP dependencies and configure the environment:
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+   ```sh
+   composer install
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+3. Set the database connection details in `.env` (`DB_CONNECTION=pgsql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD`). Configure mail and any external services required by the feature you use.
+4. Create/update the database schema and start the API:
 
-## Laravel Sponsors
+   ```sh
+   php artisan migrate
+   php artisan serve
+   ```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+   The local API is available at `http://127.0.0.1:8000`; API routes are under `/api`.
+5. Optionally install and build the bundled frontend assets with `npm install` and `npm run build`.
 
-### Premium Partners
+## Running tests
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+```sh
+php artisan test
+```
 
-## Contributing
+## Deployment
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+The repository's deployment link points to [Render](https://egaza-backend.onrender.com). Its existing deployment notes list [Supabase](https://supabase.com) for PostgreSQL hosting. Deployment requires environment variables for the application key, database, and any enabled mail or third-party integrations; do not commit real credentials.
 
-## Code of Conduct
+## Repository layout
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-=======
-# eGaza-backend
-This repository for Backend Development
-## 🚀 Backend Deployment
-[![Render Deployment](https://img.shields.io/badge/Backend-Live%20on%20Render-blue?logo=render)](https://egaza-backend.onrender.com)
-## 🗄️ Database
-- Provider: [Supabase](https://supabase.com)  
-- Type: PostgreSQL  
-
+- `app/Http/Controllers/` — API and authentication controllers.
+- `app/Models/` — Eloquent models.
+- `database/migrations/` — database schema history.
+- `routes/api.php` — API endpoints.
+- `resources/` and `vite.config.js` — Laravel views and asset tooling.
+- `eGaza-insomnia.json` — API request collection.
