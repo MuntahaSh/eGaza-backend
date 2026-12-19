@@ -4,12 +4,11 @@ The eGaza Backend is a REST API for a civic-services platform. It connects citiz
 
 The API also supports account registration and verification, sign-in and password recovery, citizen profiles, institute/employee workflows, notifications, and role-based access. Most API routes are in `routes/api.php`; protected routes use Laravel Sanctum authentication.
 
-
 ## Technology stack
 
 - **PHP 8.1+ and Laravel 10** — backend application and REST API.
 - **Laravel Sanctum** — API authentication and personal access tokens.
-- **PostgreSQL** — configured as Laravel's default database; the existing deployment notes identify Supabase as the provider. Database schema changes are in `database/migrations`.
+- **PostgreSQL (Neon)** — the deployed application uses Neon PostgreSQL. Database schema changes are in `database/migrations`.
 - **Composer** — PHP dependency management. Other integrations include Guzzle and the Twilio SDK.
 - **Vite, JavaScript, and CSS** — asset tooling included with the Laravel app; this repository is primarily a backend, not a separate frontend application.
 - **Docker** — container setup in `Dockerfile`, with PHP-FPM, PostgreSQL/MySQL extensions, Composer, and Laravel's development server.
@@ -47,7 +46,7 @@ php artisan test
 
 ## Deployment
 
-The repository's deployment link points to [Render](https://egaza-backend.onrender.com). Its existing deployment notes list [Supabase](https://supabase.com) for PostgreSQL hosting. Deployment requires environment variables for the application key, database, and any enabled mail or third-party integrations; do not commit real credentials.
+The backend is deployed on [Render](https://egaza-backend-1.onrender.com), with its PostgreSQL database hosted on [Neon](https://neon.tech). Deployment requires environment variables for the application key, database, and any enabled mail or third-party integrations; do not commit real credentials.
 
 ## Repository layout
 
