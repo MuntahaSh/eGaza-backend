@@ -4,6 +4,10 @@ The eGaza Backend is a REST API for a civic-services platform. It connects citiz
 
 The API also supports account registration and verification, sign-in and password recovery, citizen profiles, institute/employee workflows, notifications, and role-based access. Most API routes are in `routes/api.php`; protected routes use Laravel Sanctum authentication.
 
+## Design
+
+[View the Figma designs](https://www.figma.com/design/59TXpQqfkWT7KbdCrnCo0x/civic-services-platform?node-id=0-1&p=f&t=ALswAdLoPkEJvqkr-0).
+
 ## Technology stack
 
 - **PHP 8.1+ and Laravel 10** — backend application and REST API.
